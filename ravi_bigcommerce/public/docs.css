@@ -1,0 +1,89 @@
+.authyo-otp-docs {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.authyo-otp-docs h1 {
+    color: #23282d;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.authyo-otp-docs h2 {
+    color: #23282d;
+    margin: 30px 0 15px;
+}
+
+.authyo-otp-docs p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.authyo-otp-docs ul {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.authyo-otp-docs li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.authyo-otp-docs code {
+    background: #f0f0f1;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: monospace;
+}
+
+.authyo-otp-docs pre {
+    background: #f0f0f1;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.authyo-otp-docs pre code {
+    background: none;
+    padding: 0;
+}
+
+.authyo-otp-docs .note {
+    background: #f0f6fc;
+    border-left: 4px solid #2271b1;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.authyo-otp-docs .warning {
+    background: #fcf0f1;
+    border-left: 4px solid #dc3232;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.authyo-otp-docs table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.authyo-otp-docs th,
+.authyo-otp-docs td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.authyo-otp-docs th {
+    background: #f0f0f1;
+    font-weight: 600;
+} 

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.env
+.DS_Store
+/public/storefront/bundle.js
+/public/storefront/bundle.js.map
+*.log

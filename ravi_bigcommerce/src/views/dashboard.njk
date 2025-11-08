@@ -1,0 +1,176 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+  <div class="authyo-admin-content">
+    <nav class="authyo-tabs">
+      <button class="authyo-tab-button is-active" data-tab-target="settings">Settings</button>
+      <button class="authyo-tab-button" data-tab-target="logs">OTP Logs</button>
+      <button class="authyo-tab-button" data-tab-target="docs">Documentation</button>
+    </nav>
+
+    <section class="authyo-tab-panel" data-tab-panel="settings">
+      <form id="authyo-settings-form" class="authyo-form">
+        <h2>OTP Behaviour</h2>
+        <div class="authyo-grid">
+          <label class="authyo-switch">
+            <input type="checkbox" name="enableLogin" {% if settings.enableLogin %}checked{% endif %} />
+            <span>Enable OTP on Customer Login</span>
+          </label>
+          <label class="authyo-switch">
+            <input type="checkbox" name="enableRegistration" {% if settings.enableRegistration %}checked{% endif %} />
+            <span>Enable OTP on Customer Registration</span>
+          </label>
+          <label class="authyo-switch">
+            <input type="checkbox" name="fallbackEnabled" {% if settings.fallbackEnabled %}checked{% endif %} />
+            <span>Allow fallback delivery options</span>
+          </label>
+          <label class="authyo-switch">
+            <input type="checkbox" name="bypassEnabled" {% if settings.bypassEnabled %}checked{% endif %} />
+            <span>Enable bypass mode for testing</span>
+          </label>
+        </div>
+
+        <h2>Delivery Methods</h2>
+        <div class="authyo-grid">
+          <label class="authyo-switch">
+            <input type="checkbox" name="emailEnabled" {% if settings.emailEnabled %}checked{% endif %} />
+            <span>Email</span>
+          </label>
+          <label class="authyo-switch">
+            <input type="checkbox" name="whatsappEnabled" {% if settings.whatsappEnabled %}checked{% endif %} />
+            <span>WhatsApp</span>
+          </label>
+          <label class="authyo-switch">
+            <input type="checkbox" name="smsEnabled" {% if settings.smsEnabled %}checked{% endif %} />
+            <span>SMS</span>
+          </label>
+          <label class="authyo-switch">
+            <input type="checkbox" name="voiceEnabled" {% if settings.voiceEnabled %}checked{% endif %} />
+            <span>Voice Call</span>
+          </label>
+        </div>
+
+        <div class="authyo-grid two-column">
+          <label>
+            <span>Priority method</span>
+            <select name="priorityMethod">
+              <option value="whatsapp" {% if settings.priorityMethod == 'whatsapp' %}selected{% endif %}>WhatsApp</option>
+              <option value="sms" {% if settings.priorityMethod == 'sms' %}selected{% endif %}>SMS</option>
+              <option value="voice" {% if settings.priorityMethod == 'voice' %}selected{% endif %}>Voice Call</option>
+            </select>
+          </label>
+          <label>
+            <span>OTP length</span>
+            <input type="number" name="otpLength" min="4" max="8" value="{{ settings.otpLength }}" />
+          </label>
+          <label>
+            <span>OTP expiry (seconds)</span>
+            <input type="number" name="otpExpiry" min="10" max="600" value="{{ settings.otpExpiry }}" />
+          </label>
+          <label>
+            <span>Default country code</span>
+            <input type="text" name="defaultCountry" value="{{ settings.defaultCountry }}" />
+          </label>
+        </div>
+
+        <h2>Authyo Credentials</h2>
+        <div class="authyo-grid two-column">
+          <label>
+            <span>Authyo App ID</span>
+            <input type="text" name="authyoAppId" value="{{ settings.authyoAppId | default('') }}" />
+          </label>
+          <label>
+            <span>Authyo Client ID</span>
+            <input type="text" name="authyoClientId" value="{{ settings.authyoClientId | default('') }}" />
+          </label>
+          <label>
+            <span>Authyo Client Secret</span>
+            <input
+              type="password"
+              name="authyoClientSecret"
+              value="{{ settings.authyoClientSecret | default('') }}"
+              placeholder="••••••••"
+            />
+          </label>
+        </div>
+
+        <h2>Testing bypass</h2>
+        <div class="authyo-grid two-column">
+          <label>
+            <span>Test phone numbers (one per line)</span>
+            <textarea name="testPhones" rows="4">{{ settings.testPhones | join('\n') }}</textarea>
+          </label>
+          <label>
+            <span>Test email addresses (one per line)</span>
+            <textarea name="testEmails" rows="4">{{ settings.testEmails | join('\n') }}</textarea>
+          </label>
+        </div>
+
+        <div class="authyo-form-actions">
+          <button type="submit" class="button button-primary">Save settings</button>
+          <button type="button" class="button" id="clear-country-cache">Clear Country Cache</button>
+          <span class="form-status" id="settings-status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="authyo-tab-panel authyo-hidden" data-tab-panel="logs">
+      <div class="authyo-logs-header">
+        <h2>OTP Activity Logs</h2>
+        <div class="logs-actions">
+          <button id="refresh-logs" class="button">Refresh</button>
+          <button id="bulk-delete-logs" class="button button-danger">Delete selected</button>
+          <button id="delete-all-logs" class="button button-danger">Delete all</button>
+        </div>
+      </div>
+      <table class="authyo-table" id="logs-table">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="toggle-all-logs" /></th>
+            <th>Identifier</th>
+            <th>Status</th>
+            <th>Method</th>
+            <th>IP Address</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="authyo-pagination" id="logs-pagination"></div>
+    </section>
+
+    <section class="authyo-tab-panel authyo-hidden" data-tab-panel="docs">
+      <article class="authyo-docs">
+        <h2>Getting Started</h2>
+        <ol>
+          <li>Complete your Authyo onboarding at <a href="https://authyo.io/account/welcome" target="_blank" rel="noreferrer">authyo.io</a> to obtain App ID, Client ID and Client Secret.</li>
+          <li>Paste the credentials into the Settings tab and save.</li>
+          <li>Enable the delivery channels you have provisioned inside Authyo (Email, WhatsApp, SMS, Voice).</li>
+          <li>Publish your storefront changes. Authyo automatically injects the OTP login and registration widget on BigCommerce login and register pages.</li>
+        </ol>
+
+        <h2>Login &amp; Registration Flow</h2>
+        <ul>
+          <li>Customers enter their email address or mobile number.</li>
+          <li>Authyo delivers a one-time password using the configured priority method.</li>
+          <li>If the customer doesn’t receive the OTP within the timer, fallback buttons appear for other enabled channels.</li>
+          <li>The shopper enters the OTP. On success they are redirected via BigCommerce login token into their account dashboard.</li>
+        </ul>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>Use the <strong>Testing bypass</strong> section for QA environments to skip Authyo calls and immediately approve OTP.</li>
+          <li>Click <strong>Clear Country Cache</strong> from the Settings tab if Authyo adds new country codes to your plan.</li>
+          <li>Monitor delivery issues via OTP logs; every status change is recorded with timestamp and IP.</li>
+          <li>Need branded messaging? Configure templates inside Authyo and they apply instantly.</li>
+        </ul>
+
+        <h2>Support</h2>
+        <p>
+          Visit <a href="https://authyo.io/support" target="_blank" rel="noreferrer">authyo.io/support</a> or email
+          <a href="mailto:support@authyo.io">support@authyo.io</a>.
+        </p>
+      </article>
+    </section>
+  </div>
+{% endblock %}

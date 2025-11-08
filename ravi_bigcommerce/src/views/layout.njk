@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Authyo OTP Authentication</title>
+    <link rel="stylesheet" href="/public/admin.css?v={{ appVersion }}" />
+    <link rel="stylesheet" href="/public/admin-dashboard.css?v={{ appVersion }}" />
+    <link rel="stylesheet" href="/public/docs.css?v={{ appVersion }}" />
+  </head>
+  <body>
+    <div class="authyo-admin-wrapper">
+      <header class="authyo-admin-header">
+        <div class="header-content">
+          <h1>Authyo OTP Authentication</h1>
+          <div class="header-meta">
+            <span class="version">v{{ appVersion }}</span>
+            <span class="store-hash">Store: {{ storeHash }}</span>
+            <span class="user-email">{{ user.email }}</span>
+          </div>
+        </div>
+      </header>
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+      <footer class="authyo-admin-footer">
+        <p>
+          &copy; {{ (""|date("Y")) }} Authyo. Need help?
+          <a href="https://authyo.io/support" target="_blank" rel="noreferrer">Contact support</a>.
+        </p>
+      </footer>
+    </div>
+    <script>
+      window.authyoAdminConfig = {
+        storeHash: '{{ storeHash }}',
+        version: '{{ appVersion }}'
+      };
+    </script>
+    <script src="/public/admin/app.js?v={{ appVersion }}" defer></script>
+  </body>
+</html>
