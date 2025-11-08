@@ -1,0 +1,337 @@
+/* Authyo OTP Authentication Admin Styles */
+
+.authyo-otp-admin-page {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.authyo-otp-admin-page h1 {
+    margin-top: 0;
+    color: #23282d;
+}
+
+.authyo-otp-settings-form {
+    max-width: 800px;
+}
+
+.authyo-otp-form-group {
+    margin-bottom: 20px;
+}
+
+.authyo-otp-form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #23282d;
+}
+
+.authyo-otp-form-group input[type="text"],
+.authyo-otp-form-group input[type="password"],
+.authyo-otp-form-group textarea,
+.authyo-otp-form-group select {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.authyo-otp-form-group .description {
+    margin-top: 5px;
+    color: #666;
+    font-style: italic;
+    font-size: 13px;
+}
+
+.authyo-otp-api-key-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 400px;
+}
+
+.authyo-otp-api-key-wrapper .toggle-api-key {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    font-size: 16px;
+}
+
+.authyo-otp-api-key-wrapper .toggle-api-key:hover {
+    color: #0073aa;
+}
+
+.authyo-otp-test-connection {
+    margin-top: 10px;
+}
+
+.authyo-otp-test-connection .button {
+    background: #0073aa;
+    border-color: #005684;
+    color: #fff;
+}
+
+.api-test-result {
+    margin-top: 15px;
+}
+
+.authyo-otp-logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.authyo-otp-logs-table th,
+.authyo-otp-logs-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.authyo-otp-logs-table th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.authyo-otp-logs-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.authyo-otp-logs-table .status-success {
+    color: #46b450;
+    font-weight: 600;
+}
+
+.authyo-otp-logs-table .status-failed {
+    color: #dc3232;
+    font-weight: 600;
+}
+
+.authyo-otp-logs-table .status-pending {
+    color: #ffb900;
+    font-weight: 600;
+}
+
+.authyo-otp-bulk-actions {
+    margin: 20px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.authyo-otp-bulk-actions select,
+.authyo-otp-bulk-actions .button {
+    margin-right: 10px;
+}
+
+.authyo-otp-pagination {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.authyo-otp-pagination .page-numbers {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 0 2px;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    color: #0073aa;
+    background: #fff;
+}
+
+.authyo-otp-pagination .page-numbers:hover,
+.authyo-otp-pagination .page-numbers.current {
+    background: #0073aa;
+    color: #fff;
+    border-color: #0073aa;
+}
+
+.authyo-otp-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.authyo-otp-stat-card {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.authyo-otp-stat-card h3 {
+    margin: 0 0 10px 0;
+    color: #23282d;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.authyo-otp-stat-card .stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0073aa;
+    margin: 0;
+}
+
+.authyo-otp-notice {
+    padding: 10px 15px;
+    margin: 15px 0;
+    border-left: 4px solid;
+    background: #fff;
+}
+
+.authyo-otp-notice.notice-success {
+    border-left-color: #46b450;
+    background-color: #f7fcf0;
+}
+
+.authyo-otp-notice.notice-error {
+    border-left-color: #dc3232;
+    background-color: #fef7f7;
+}
+
+.authyo-otp-notice.notice-warning {
+    border-left-color: #ffb900;
+    background-color: #fff8e5;
+}
+
+.authyo-otp-notice.notice-info {
+    border-left-color: #00a0d2;
+    background-color: #f0f8ff;
+}
+
+.authyo-otp-shortcode-section {
+    background: #f9f9f9;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.authyo-otp-shortcode-section h3 {
+    margin-top: 0;
+    color: #23282d;
+}
+
+.authyo-otp-shortcode-section code {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #23282d;
+    color: #fff;
+    border-radius: 3px;
+    font-family: Monaco, 'Courier New', monospace;
+    font-size: 13px;
+}
+
+.authyo-otp-shortcode-preview ul {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+
+.authyo-otp-shortcode-instructions ol {
+    margin-left: 20px;
+}
+
+.authyo-otp-shortcode-instructions li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.authyo-otp-docs-content {
+    line-height: 1.6;
+}
+
+.authyo-otp-docs-content h2 {
+    border-bottom: 2px solid #0073aa;
+    padding-bottom: 10px;
+    color: #23282d;
+}
+
+.authyo-otp-docs-content h3 {
+    color: #23282d;
+    margin-top: 30px;
+}
+
+.authyo-otp-docs-content pre {
+    background: #f1f1f1;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    border-left: 4px solid #0073aa;
+}
+
+.authyo-otp-docs-content .code-example {
+    background: #23282d;
+    color: #f1f1f1;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    font-family: Monaco, 'Courier New', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .authyo-otp-admin-page {
+        padding: 15px;
+        margin: 10px 0;
+    }
+    
+    .authyo-otp-form-group input[type="text"],
+    .authyo-otp-form-group input[type="password"],
+    .authyo-otp-form-group textarea,
+    .authyo-otp-form-group select {
+        max-width: 100%;
+    }
+    
+    .authyo-otp-api-key-wrapper {
+        max-width: 100%;
+    }
+    
+    .authyo-otp-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .authyo-otp-logs-table {
+        font-size: 14px;
+    }
+    
+    .authyo-otp-logs-table th,
+    .authyo-otp-logs-table td {
+        padding: 8px;
+    }
+}
+
+/* Fix for WordPress admin conflicts */
+.authyo-otp-admin-page .notice {
+    margin: 15px 0;
+}
+
+.authyo-otp-admin-page .button-primary {
+    background: #0073aa;
+    border-color: #005684;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.authyo-otp-admin-page .button-primary:hover {
+    background: #005684;
+    border-color: #004064;
+}
