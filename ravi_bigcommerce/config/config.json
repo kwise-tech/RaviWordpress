@@ -1,0 +1,30 @@
+{
+  "app": {
+    "title": "Authyo OTP Authentication",
+    "description": "Add secure OTP login and registration for BigCommerce storefronts using Authyo.",
+    "overview": "Provide passwordless login and registration with configurable OTP delivery via Email, SMS, WhatsApp, or Voice. Includes admin dashboard, fallback delivery, and detailed auditing.",
+    "support_email": "support@authyo.io",
+    "support_url": "https://authyo.io/support",
+    "documentation_url": "https://authyo.io/docs",
+    "callback_url": "/auth",
+    "uninstall_url": "/uninstall",
+    "load_url": "/load",
+    "post_uninstall_redirect_url": "https://authyo.io"
+  },
+  "oauth": {
+    "scopes": [
+      "store_v2_content_scripts",
+      "store_v2_customers",
+      "store_v2_customers_login",
+      "store_v2_information"
+    ]
+  },
+  "webhooks": [
+    {
+      "name": "store/app/uninstall",
+      "events": ["store/app/uninstall"],
+      "target": "/uninstall",
+      "is_active": true
+    }
+  ]
+}
